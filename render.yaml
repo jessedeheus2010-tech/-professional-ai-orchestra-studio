@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: professional-ai-orchestra-studio
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
