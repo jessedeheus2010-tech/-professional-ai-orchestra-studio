@@ -33,7 +33,7 @@ main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-column
 <main>
  <aside class="sidebar">
   <section class="panel"><h2>Project importeren</h2><div class="pad">
-   <div class="drop" id="drop"><div style="font-size:25px">♫</div><strong>Sleep een MIDI hierheen</strong><p>of kies een .mid / .midi-bestand</p><label for="midiFile"><button type="button">MIDI openen</button></label><input id="midiFile" type="file" accept=".mid,.midi,audio/midi"><div style="height:1px;background:var(--line);margin:14px 0"></div><strong>Orkestgeluid laden</strong><p>Laad je eigen SoundFont (.sf2 of .sf3). Zonder SoundFont wordt er geen piep-preview afgespeeld.</p><label for="soundFontFile"><button type="button">SoundFont kiezen</button></label><input id="soundFontFile" type="file" accept=".sf2,.sf3,audio/*" style="display:none"><small id="soundFontStatus" style="display:block;margin-top:9px;color:var(--muted)">Geen SoundFont geladen</small></div>
+   <div class="drop" id="drop"><div style="font-size:25px">♫</div><strong>Sleep een MIDI hierheen</strong><p>of kies een .mid / .midi-bestand</p><label for="midiFile"><button type="button">MIDI openen</button></label><input id="midiFile" type="file" accept=".mid,.midi,audio/midi"><div style="height:1px;background:var(--line);margin:14px 0"></div><strong>Orkestgeluid laden</strong><p>Laad je eigen SoundFont (.sf2). Zonder SoundFont wordt er geen piep-preview afgespeeld.</p><label for="soundFontFile"><button type="button">SoundFont kiezen</button></label><input id="soundFontFile" type="file" accept=".sf2" style="display:none"><small id="soundFontStatus" style="display:block;margin-top:9px;color:var(--muted)">Geen SoundFont geladen</small></div>
   </div></section>
   <section class="panel"><h2>Orkestratie-modus</h2><div class="pad mode" id="modes">
    <button data-mode="Subtiel">Subtiel<small>Originele melodie met lichte begeleiding</small></button>
@@ -105,7 +105,7 @@ async function ensureEngine(){
   limiter.threshold.value=-12;limiter.knee.value=8;limiter.ratio.value=8;limiter.attack.value=0.004;limiter.release.value=0.18;
   audioNode.connect(master);master.connect(limiter);limiter.connect(audioContext.destination);
  })();
- await engineReadyPromise;
+ try{await engineReadyPromise}catch(err){engineReadyPromise=null;synth=null;throw err}
 }
 $('soundFontFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
@@ -140,7 +140,6 @@ $('playBtn').onclick=async()=>{
   await synth.addSMFDataToPlayer(midiBuffer);
   await synth.playPlayer();
   playing=true;
-  const started=Date.now();
   playbackTimer=setInterval(async()=>{
    if(!playing)return;
    try{
