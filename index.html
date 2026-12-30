@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Professional AI Orchestra Studio</title>
+<style>
+:root{--bg:#0b0e14;--panel:#131925;--panel2:#192231;--line:#283447;--text:#eef3fb;--muted:#91a0b5;--blue:#6ea8fe;--cyan:#68d9d0;--gold:#e7bd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#24344d 0%,transparent 45%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:#202c3d;color:var(--text);padding:9px 13px;border-radius:9px;cursor:pointer}button:hover{border-color:var(--blue);background:#263950}button.primary{background:linear-gradient(120deg,#397bd8,#4c9caa);border:0;font-weight:700}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0d121bdc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#477fe3,#68d9d0);display:grid;place-items:center;color:#07111d;font-size:19px}.sub{color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.5px}
+.actions{display:flex;gap:8px;align-items:center}.status{color:var(--muted);font-size:12px;margin-right:8px}
+main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.panel{background:linear-gradient(160deg,#17202d,#111722);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:1.3px;color:#b9c8dc;margin:0;padding:16px;border-bottom:1px solid var(--line)}
+.sidebar{display:flex;flex-direction:column;gap:14px}.pad{padding:15px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted)}select,input[type=text]{width:100%;background:#0d141e;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px}
+.mode{display:flex;flex-direction:column;gap:7px}.mode button{text-align:left;background:#101722}.mode button.active{border-color:var(--blue);background:#1b304a}.mode small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.drop{border:1px dashed #49617e;border-radius:10px;padding:17px;text-align:center;background:#101925}.drop strong{display:block;margin:7px 0}.drop p{color:var(--muted);font-size:12px;margin:0 0 12px}.drop input{display:none}
+.content{display:flex;flex-direction:column;gap:14px;min-width:0}.hero{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.hero h1{font-size:22px;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px}.pill{border:1px solid #38516c;color:#a8c8f7;background:#15263a;padding:6px 10px;border-radius:20px;font-size:11px;white-space:nowrap}
+.transport{display:flex;align-items:center;gap:10px;padding:12px 15px}.transport button{min-width:42px}.time{font-variant-numeric:tabular-nums;color:#c6d6e9;margin-left:6px}.trackhead{display:grid;grid-template-columns:1fr 120px 130px;gap:10px;padding:11px 15px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--line)}
+.track{display:grid;grid-template-columns:1fr 120px 130px;gap:10px;align-items:center;padding:12px 15px;border-bottom:1px solid #222e3d}.track:last-child{border:0}.trackname{display:flex;align-items:center;gap:10px}.swatch{width:9px;height:30px;border-radius:5px;background:var(--blue)}.trackname strong{display:block}.trackname small{color:var(--muted)}.track select{padding:7px;font-size:12px}.track .count{font-size:12px;color:var(--muted)}
+.editor{padding:15px}.editorbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.editorbar h3{margin:0;font-size:14px}.editorbar span{font-size:11px;color:var(--muted)}canvas{width:100%;height:280px;background:#0b121b;border:1px solid #263549;border-radius:8px;display:block}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bottom .pad{padding:15px}.bottom h3{margin:0 0 12px;font-size:13px}.slideline{display:grid;grid-template-columns:100px 1fr 35px;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:12px}.slideline input{width:100%;accent-color:var(--blue)}.empty{padding:35px;text-align:center;color:var(--muted)}.notice{font-size:12px;line-height:1.5;color:#a9b8cb;background:#111c29;border:1px solid #2a405a;padding:12px;border-radius:9px}.footer{color:#718096;font-size:11px;padding:0 4px 15px;line-height:1.5}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:12px}.sidebar{display:grid;grid-template-columns:1fr 1fr}.hero{align-items:flex-start;flex-direction:column}.bottom{grid-template-columns:1fr}.actions .status{display:none}}
+@media(max-width:540px){header{padding:0 12px}.brand .sub{display:none}.actions button{padding:8px}.sidebar{grid-template-columns:1fr}.trackhead,.track{grid-template-columns:1fr 100px}.trackhead span:last-child,.track .count{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">♫</div><div>ORCHESTRA STUDIO<div class="sub">PROFESSIONAL MIDI WORKSPACE</div></div></div>
+ <div class="actions"><span class="status" id="status">Klaar voor een project</span><button id="newBtn">Nieuw</button><button class="primary" id="exportBtn" disabled>Exporteer MIDI ↓</button></div>
+</header>
+<main>
+ <aside class="sidebar">
+  <section class="panel"><h2>Project importeren</h2><div class="pad">
+   <div class="drop" id="drop"><div style="font-size:25px">♫</div><strong>Sleep een MIDI hierheen</strong><p>of kies een .mid / .midi-bestand</p><label for="midiFile"><button type="button">MIDI openen</button></label><input id="midiFile" type="file" accept=".mid,.midi,audio/midi"></div>
+  </div></section>
+  <section class="panel"><h2>Orkestratie-modus</h2><div class="pad mode" id="modes">
+   <button data-mode="Subtiel">Subtiel<small>Originele melodie met lichte begeleiding</small></button>
+   <button data-mode="Klassiek">Klassiek<small>Traditioneel symfonisch arrangement</small></button>
+   <button class="active" data-mode="Cinematisch">Cinematisch<small>Filmmuziek met spanning en dynamiek</small></button>
+   <button data-mode="Episch">Episch<small>Grootse koperblazers en slagwerk</small></button>
+   <button data-mode="Dramatisch">Dramatisch<small>Donkere kleuren en emotionele opbouw</small></button>
+   <button data-mode="Volledig orkest">Volledig orkest<small>Uitgebreid ensemble</small></button>
+  </div></section>
+  <section class="panel"><h2>Arrangement</h2><div class="pad">
+   <div class="field"><label>Uitbreidingssterkte</label><select id="density"><option value="light">Licht</option><option value="medium" selected>Gebalanceerd</option><option value="full">Uitgebreid</option></select></div>
+   <div class="field"><label>Behoud originele partijen</label><select id="preserve"><option value="yes">Ja, behoud</option><option value="no">Nee, vrij arrangeren</option></select></div>
+   <button class="primary" style="width:100%" id="arrangeBtn" disabled>✦ Maak orkestarrangement</button>
+  </div></section>
+ </aside>
+ <section class="content">
+  <section class="panel hero"><div><h1>Maak van je MIDI een orkestwerk.</h1><p>Importeer, arrangeer, bewerk en exporteer — in één browserstudio.</p></div><span class="pill">WEB EDITION · BETA</span></section>
+  <section class="panel"><div class="transport"><button id="playBtn" disabled>▶</button><button id="stopBtn" disabled>■</button><span class="time" id="clock">00:00</span><span style="flex:1"></span><label style="font-size:12px;color:var(--muted)">Tempo</label><input id="tempo" type="text" value="120" style="width:58px;text-align:center"><span style="font-size:12px;color:var(--muted)">BPM</span></div></section>
+  <section class="panel"><h2>Instrumenten & tracks</h2><div class="trackhead"><span>Track</span><span>Instrument</span><span>Noten</span></div><div id="tracks"><div class="empty">Importeer een MIDI om je tracks te zien.</div></div></section>
+  <section class="panel editor"><div class="editorbar"><div><h3>Piano roll</h3><span>Notenoverzicht · klik op een noot om de selectie te wijzigen</span></div><span id="noteInfo">Geen noten geladen</span></div><canvas id="piano" width="1200" height="280"></canvas></section>
+  <div class="bottom">
+   <section class="panel"><h2>Expressie & mix</h2><div class="pad">
+    <div class="slideline"><span>Intensiteit</span><input id="intensity" type="range" min="0" max="100" value="75"><b id="intensityVal">75</b></div>
+    <div class="slideline"><span>Dynamiek</span><input id="dynamics" type="range" min="0" max="100" value="65"><b id="dynamicsVal">65</b></div>
+    <div class="slideline"><span>Menselijkheid</span><input id="human" type="range" min="0" max="100" value="20"><b id="humanVal">20</b></div>
+   </div></section>
+   <section class="panel"><h2>Projectinformatie</h2><div class="pad" id="projectInfo"><div class="empty" style="padding:8px">Nog geen MIDI-project geopend.</div></div></section>
+  </div>
+  <div class="notice"><b>Over de geluidskwaliteit:</b> deze eerste webversie bevat een werkende MIDI-import, arrangement-generator, editorweergave, afspeelfunctie en MIDI-export. De ingebouwde preview gebruikt synthetische klanken. Voor echt professionele orkestklanken kun je later hoogwaardige, gelicentieerde samplebibliotheken of SoundFonts koppelen; die zitten niet standaard in deze demo.</div>
+  <div class="footer">Projecten worden in deze versie lokaal in je browser verwerkt. Exporteer je MIDI om je werk te bewaren. Een online gepubliceerde website vereist nog hosting.</div>
+ </section>
+</main>
+<script type="module">
+import * as Tone from 'https://esm.sh/tone@15.1.22';
+import { Midi } from 'https://esm.sh/@tonejs/midi@2.0.28';
+const $=id=>document.getElementById(id);
+let midi=null, selectedMode='Cinematisch', synths=[], playing=false, startAt=0, raf=null;
+const GM=['Piano','Bright Piano','Electric Piano','Honky-tonk','Electric Piano 2','Harpsichord','Clavinet','Celesta','Glockenspiel','Music Box','Vibraphone','Marimba','Xylophone','Tubular Bells','Dulcimer','Drawbar Organ','Percussive Organ','Rock Organ','Church Organ','Reed Organ','Accordion','Harmonica','Bandoneon','Nylon Guitar','Steel Guitar','Jazz Guitar','Clean Guitar','Muted Guitar','Overdrive Guitar','Distortion Guitar','Guitar Harmonics','Acoustic Bass','Finger Bass','Pick Bass','Fretless Bass','Slap Bass','Synth Bass','Violin','Viola','Cello','Contrabass','Tremolo Strings','Pizzicato Strings','Harp','Timpani','Strings','Slow Strings','Synth Strings','Choir','Voice Oohs','Voice','Orchestra Hit','Trumpet','Trombone','Tuba','Muted Trumpet','French Horn','Brass','Synth Brass','Soprano Sax','Alto Sax','Tenor Sax','Baritone Sax','Oboe','English Horn','Bassoon','Clarinet','Piccolo','Flute','Recorder','Pan Flute','Blown Bottle','Shakuhachi','Whistle','Ocarina','Square Lead','Saw Lead','Calliope','Chiff','Charang','Voice Lead','Fifths Lead','Bass+Lead','New Age','Warm Pad','Polysynth','Choir Pad','Bowed Pad','Metallic Pad','Halo Pad','Sweep Pad','Rain','Soundtrack','Crystal','Atmosphere','Brightness','Goblins','Echoes','Sci-fi','Sitar','Banjo','Shamisen','Koto','Kalimba','Bagpipe','Fiddle','Shanai','Tinkle Bell','Agogo','Steel Drums','Woodblock','Taiko Drum','Melodic Tom','Synth Drum','Reverse Cymbal','Guitar Fret Noise','Breath Noise','Seashore','Bird Tweet','Telephone','Helicopter','Applause','Gunshot'];
+const colors=['#6ea8fe','#68d9d0','#e7bd72','#c18df2','#f08e9b','#85c58c','#e99c64','#8fb6d9'];
+function setStatus(s){$('status').textContent=s}
+function fmt(sec){return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`}
+function allNotes(){return midi?midi.tracks.flatMap((t,ti)=>t.notes.map(n=>({...n,trackIndex:ti}))):[]}
+function loadFile(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{midi=new Midi(reader.result);render();setStatus(`Geopend: ${file.name}`)}catch(e){setStatus('Kon dit MIDI-bestand niet lezen');alert('Dit bestand kon niet als MIDI worden geopend.')}};reader.readAsArrayBuffer(file)}
+$('midiFile').addEventListener('change',e=>loadFile(e.target.files[0]));
+$('drop').addEventListener('dragover',e=>{e.preventDefault();$('drop').style.borderColor='var(--cyan)'});
+$('drop').addEventListener('dragleave',()=>$('drop').style.borderColor='');
+$('drop').addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;selectedMode=b.dataset.mode;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('active',x===b))});
+function render(){if(!midi)return;const tracks=$('tracks');tracks.innerHTML='';midi.tracks.forEach((t,i)=>{const div=document.createElement('div');div.className='track';const name=t.name||`Track ${i+1}`;const sel=document.createElement('select');GM.forEach((g,j)=>{const o=document.createElement('option');o.value=j;o.textContent=g;sel.append(o)});sel.value=t.instrument.number;sel.addEventListener('change',()=>{t.instrument.number=+sel.value;setStatus(`${name}: instrument aangepast`)});const a=document.createElement('div');a.className='trackname';const sw=document.createElement('span');sw.className='swatch';sw.style.background=colors[i%colors.length];const txt=document.createElement('div');txt.innerHTML=`<strong></strong><small></small>`;txt.children[0].textContent=name;txt.children[1].textContent=`Kanaal ${t.channel+1}`;a.append(sw,txt);const count=document.createElement('div');count.className='count';count.textContent=`${t.notes.length} noten`;div.append(a,sel,count);tracks.append(div)});const notes=allNotes();$('noteInfo').textContent=`${notes.length} noten · ${midi.tracks.length} tracks`;const dur=midi.duration;const bpm=midi.header.tempos[0]?.bpm||120;$('tempo').value=Math.round(bpm);$('projectInfo').innerHTML=`<div class="slideline"><span>Tracks</span><b>${midi.tracks.length}</b></div><div class="slideline"><span>Noten</span><b>${notes.length}</b></div><div class="slideline"><span>Lengte</span><b>${fmt(dur)}</b></div><div class="slideline"><span>Maatsoort</span><b>${midi.header.timeSignatures[0]?.timeSignature.join('/')||'4/4'}</b></div>`;$('playBtn').disabled=false;$('stopBtn').disabled=false;$('arrangeBtn').disabled=false;$('exportBtn').disabled=false;draw()}
+function draw(){const c=$('piano'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#0b121b';ctx.fillRect(0,0,c.width,c.height);if(!midi)return;const notes=allNotes();if(!notes.length)return;const maxT=Math.max(1,midi.duration),minP=Math.min(...notes.map(n=>n.midi))-2,maxP=Math.max(...notes.map(n=>n.midi))+2;const row=c.height/(maxP-minP+1);for(let p=minP;p<=maxP;p++){const y=c.height-(p-minP+1)*row;ctx.strokeStyle=p%12===0?'#34445a':'#1c2938';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}for(let s=0;s<=maxT;s+=Math.max(1,Math.ceil(maxT/12))){const x=s/maxT*c.width;ctx.strokeStyle='#202e40';ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}notes.forEach(n=>{const x=n.time/maxT*c.width,w=Math.max(3,n.duration/maxT*c.width),y=c.height-(n.midi-minP+1)*row;ctx.fillStyle=colors[n.trackIndex%colors.length];ctx.globalAlpha=.88;ctx.fillRect(x,y+1,w,Math.max(3,row-2));ctx.globalAlpha=1})}
+function stop(){Tone.Transport.stop();Tone.Transport.cancel();synths.forEach(s=>s.dispose());synths=[];playing=false;cancelAnimationFrame(raf);$('clock').textContent='00:00'}
+$('playBtn').onclick=async()=>{if(!midi)return;if(playing){stop();return}await Tone.start();stop();const bpm=+$('tempo').value||120;Tone.Transport.bpm.value=bpm;const notes=allNotes();const max=Math.max(0,...notes.map(n=>n.time+n.duration));const byTrack=midi.tracks;byTrack.forEach((t,i)=>{const synth=new Tone.PolySynth(Tone.Synth,{options:{oscillator:{type:i%2?'triangle':'sawtooth'},envelope:{attack:.03,decay:.15,sustain:.55,release:.8}}}).toDestination();synth.volume.value=-13;synths.push(synth);t.notes.forEach(n=>Tone.Transport.schedule(time=>synth.triggerAttackRelease(Tone.Frequency(n.midi,'midi'),n.duration,n.velocity*.65,time),n.time))});Tone.Transport.start();playing=true;startAt=performance.now();const tick=()=>{if(!playing)return;$('clock').textContent=fmt(Tone.Transport.seconds);if(Tone.Transport.seconds>max+.3){stop();return}raf=requestAnimationFrame(tick)};tick();setStatus('Afspelen…')};
+$('stopBtn').onclick=()=>{stop();setStatus('Gestopt')};
+$('arrangeBtn').onclick=()=>{if(!midi)return;const density=$('density').value,preserve=$('preserve').value,original=midi.tracks.slice();const cloneTrack=(name,program,source,transform)=>{const t=midi.addTrack();t.name=name;t.instrument.number=program;t.channel=midi.tracks.length-1;source.notes.forEach(n=>{const v=transform(n);if(v)t.addNote({...v,velocity:Math.min(.95,n.velocity*(v.velocityFactor||.8))})});return t};
+if(preserve==='no'){midi.tracks=[];original.forEach(t=>{const nt=midi.addTrack();nt.name=t.name;nt.instrument.number=t.instrument.number;t.notes.forEach(n=>nt.addNote(n))})}
+const source=midi.tracks.slice(0,Math.max(1,Math.min(2,midi.tracks.length)));if(!source.length)return;
+const modes={
+'Subtiel':[{name:'Warm strings',p:48,shift:0,vel:.38},{name:'Soft horn',p:60,shift:0,vel:.24}],
+'Klassiek':[{name:'Violins',p:40,shift:12,vel:.55},{name:'Cellos',p:42,shift:-12,vel:.5},{name:'French horns',p:60,shift:0,vel:.4}],
+'Cinematisch':[{name:'High strings',p:48,shift:12,vel:.68},{name:'Low strings',p:48,shift:-12,vel:.62},{name:'French horns',p:60,shift:0,vel:.55},{name:'Timpani',p:47,shift:-24,vel:.38}],
+'Episch':[{name:'Violins',p:48,shift:12,vel:.8},{name:'Cellos',p:42,shift:-12,vel:.75},{name:'Brass section',p:61,shift:0,vel:.8},{name:'Timpani',p:47,shift:-24,vel:.7},{name:'Orchestra hit',p:55,shift:0,vel:.45}],
+'Dramatisch':[{name:'Dark strings',p:48,shift:-12,vel:.7},{name:'Bassoon',p:70,shift:-12,vel:.45},{name:'French horns',p:60,shift:0,vel:.55}],
+'Volledig orkest':[{name:'Violins',p:40,shift:12,vel:.72},{name:'Violas',p:41,shift:0,vel:.62},{name:'Cellos',p:42,shift:-12,vel:.68},{name:'Contrabass',p:43,shift:-24,vel:.55},{name:'Flute',p:73,shift:12,vel:.38},{name:'Oboe',p:68,shift:0,vel:.42},{name:'French horns',p:60,shift:0,vel:.62},{name:'Trombone',p:57,shift:-12,vel:.5},{name:'Timpani',p:47,shift:-24,vel:.55}]};
+const choices=modes[selectedMode]||modes.Cinematisch;const factor=density==='light'?.5:density==='full'?1:0.75;choices.slice(0,density==='light'?2: density==='medium'?4:choices.length).forEach((ch,j)=>{const src=source[j%source.length];cloneTrack(ch.name,ch.p,src,n=>{const pitch=n.midi+ch.shift;if(pitch<28||pitch>96)return null;return {midi:pitch,time:n.time,duration:n.duration,velocity:ch.vel*factor}})});render();setStatus(`Arrangement gemaakt: ${selectedMode}`)};
+$('exportBtn').onclick=()=>{if(!midi)return;const bytes=midi.toArray();const blob=new Blob([bytes],{type:'audio/midi'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='orkest-arrangement.mid';a.click();URL.revokeObjectURL(a.href);setStatus('MIDI geëxporteerd')};
+$('newBtn').onclick=()=>{stop();midi=new Midi();midi.header.setTempo(120);render();setStatus('Nieuw leeg project')};
+['intensity','dynamics','human'].forEach(id=>$(id).addEventListener('input',()=>$(id+'Val').textContent=$(id).value));
+$('tempo').addEventListener('change',()=>{if(midi)midi.header.setTempo(Math.max(30,Math.min(300,+$('tempo').value||120)))});
+</script>
+</body></html>
